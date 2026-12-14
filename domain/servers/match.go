@@ -2,10 +2,9 @@ package servers
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
-
-	"github.com/betas-in/utils"
 )
 
 type Match struct {
@@ -23,7 +22,7 @@ func NewMatch(attribute, operator, value string) *Match {
 }
 
 func (m *Match) CompareStringArray(list []string) (bool, error) {
-	contains := utils.Array().Contains(list, m.Value, true)
+	contains := slices.Index(list, m.Value)
 	switch m.Operator {
 	case "contains":
 		if contains > -1 {

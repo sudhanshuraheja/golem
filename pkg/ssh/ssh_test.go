@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/betas-in/logger"
-	"github.com/betas-in/utils"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 func TestSSH(t *testing.T) {

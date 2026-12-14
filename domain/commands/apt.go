@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/betas-in/utils"
 	"github.com/sudhanshuraheja/golem/domain/artifacts"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 type Apt struct {

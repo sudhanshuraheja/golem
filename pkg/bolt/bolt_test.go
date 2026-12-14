@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/betas-in/utils"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 func TestBolt(t *testing.T) {

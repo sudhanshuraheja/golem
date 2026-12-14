@@ -8,8 +8,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/betas-in/utils"
 	"github.com/pkg/sftp"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/knownhosts"
 )

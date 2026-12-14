@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/betas-in/utils"
 	"github.com/sudhanshuraheja/golem/domain/servers"
 )
 
@@ -62,9 +61,7 @@ func (s *ServerProviderTerraform) GetServers(file, user string, port int) (serve
 	}
 
 	for _, tfResource := range s.Resources {
-		if utils.Array().Contains([]string{
-			"digitalocean_droplet",
-		}, tfResource.Type, true) >= 0 {
+		if tfResource.Type == "digitalocean_droplet" {
 			for _, tfResourceInstance := range tfResource.Instances {
 				srv := servers.Server{}
 				srv.Name = tfResourceInstance.Attributes.Name
@@ -96,9 +93,7 @@ func (s *ServerProviderTerraform) GetDomainIP(file string) (servers.DomainIPs, e
 	}
 
 	for _, tfResource := range s.Resources {
-		if utils.Array().Contains([]string{
-			"digitalocean_record",
-		}, tfResource.Type, true) >= 0 {
+		if tfResource.Type == "digitalocean_record" {
 			for _, tfResourceInstance := range tfResource.Instances {
 				if tfResourceInstance.Attributes.Type == "A" {
 					dip := servers.DomainIP{}

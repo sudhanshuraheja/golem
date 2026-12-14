@@ -21,6 +21,16 @@ type Config struct {
 	Vars                 *vars.Vars                      `hcl:"vars"`
 }
 
+const defaultMaxParallelProcesses = 4
+
+// Procs is how many servers a recipe runs on at once: the configured number, or the default.
+func (c *Config) Procs() int {
+	if c.MaxParallelProcesses == nil {
+		return defaultMaxParallelProcesses
+	}
+	return *c.MaxParallelProcesses
+}
+
 func NewConfig(path string) (*Config, error) {
 	var conf Config
 

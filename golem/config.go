@@ -6,10 +6,10 @@ import (
 	"os"
 	"strings"
 
-	"github.com/betas-in/logger"
-	"github.com/betas-in/utils"
 	"github.com/sudhanshuraheja/golem/domain/kv"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 var (

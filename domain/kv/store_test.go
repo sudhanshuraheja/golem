@@ -3,8 +3,8 @@ package kv
 import (
 	"testing"
 
-	"github.com/betas-in/logger"
-	"github.com/betas-in/utils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 func TestStore(t *testing.T) {

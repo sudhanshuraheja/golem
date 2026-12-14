@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/betas-in/logger"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 )
 
 type Server struct {

@@ -3,7 +3,7 @@ package commands
 import (
 	"testing"
 
-	"github.com/betas-in/utils"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 func TestApt(t *testing.T) {

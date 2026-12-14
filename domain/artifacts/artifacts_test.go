@@ -4,11 +4,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/betas-in/logger"
-	"github.com/betas-in/utils"
 	"github.com/sudhanshuraheja/golem/domain/servers"
 	"github.com/sudhanshuraheja/golem/domain/template"
 	"github.com/sudhanshuraheja/golem/domain/vars"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 func TestArtifacts(t *testing.T) {

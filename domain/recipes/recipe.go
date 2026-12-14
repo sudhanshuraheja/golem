@@ -5,8 +5,6 @@ import (
 	"os"
 	"strings"
 
-	"github.com/betas-in/logger"
-	"github.com/betas-in/utils"
 	"github.com/sudhanshuraheja/golem/domain/artifacts"
 	"github.com/sudhanshuraheja/golem/domain/commands"
 	"github.com/sudhanshuraheja/golem/domain/execcmd"
@@ -16,6 +14,7 @@ import (
 	"github.com/sudhanshuraheja/golem/domain/servers"
 	"github.com/sudhanshuraheja/golem/domain/template"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 )
 
 var (
@@ -172,10 +171,16 @@ func (r *Recipe) Display(log *logger.CLILogger, tpl *template.Template, query st
 
 func (r *Recipe) AskPermission(log *logger.CLILogger) {
 	answer := localutils.Question(log, "", "Are you sure you want to continue [y/n]?")
-	if utils.Array().Contains([]string{"y", "yes"}, answer, false) == -1 {
+	if !confirmed(answer) {
 		log.Error("").Msgf("Quitting, because you said %s", answer)
 		if answer != "EOF" {
 			os.Exit(0)
 		}
 	}
+}
+
+// confirmed reports whether the answer to a yes or no question is a yes.
+func confirmed(answer string) bool {
+	answer = strings.TrimSpace(answer)
+	return strings.EqualFold(answer, "y") || strings.EqualFold(answer, "yes")
 }

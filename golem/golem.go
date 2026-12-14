@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/betas-in/logger"
 	"github.com/sudhanshuraheja/golem/config"
 	"github.com/sudhanshuraheja/golem/domain/kv"
 	"github.com/sudhanshuraheja/golem/domain/template"
 	"github.com/sudhanshuraheja/golem/domain/vars"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 )
 
 type Golem struct {
@@ -119,7 +119,7 @@ func (g *Golem) RunRecipe(name string) {
 	}
 	recipe.Display(g.log, g.tpl, "")
 	recipe.AskPermission(g.log)
-	recipe.Execute(g.log, g.conf.Servers, *g.conf.MaxParallelProcesses)
+	recipe.Execute(g.log, g.conf.Servers, g.conf.Procs())
 }
 
 func (g *Golem) LogErrorAndExit(err error) {

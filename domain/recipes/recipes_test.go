@@ -3,8 +3,6 @@ package recipes
 import (
 	"testing"
 
-	"github.com/betas-in/logger"
-	"github.com/betas-in/utils"
 	"github.com/sudhanshuraheja/golem/domain/artifacts"
 	"github.com/sudhanshuraheja/golem/domain/commands"
 	"github.com/sudhanshuraheja/golem/domain/keyvalue"
@@ -13,6 +11,8 @@ import (
 	"github.com/sudhanshuraheja/golem/domain/template"
 	"github.com/sudhanshuraheja/golem/domain/vars"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 func TestRecipe(t *testing.T) {

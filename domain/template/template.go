@@ -7,11 +7,11 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/betas-in/logger"
 	"github.com/sudhanshuraheja/golem/domain/kv"
 	"github.com/sudhanshuraheja/golem/domain/servers"
 	"github.com/sudhanshuraheja/golem/domain/vars"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 )
 
 type Template struct {

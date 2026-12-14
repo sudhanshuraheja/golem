@@ -1,6 +1,6 @@
 package servers
 
-import "github.com/betas-in/logger"
+import "github.com/sudhanshuraheja/golem/pkg/logger"
 
 type Servers []Server
 

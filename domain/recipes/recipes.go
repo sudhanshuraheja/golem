@@ -3,9 +3,9 @@ package recipes
 import (
 	"fmt"
 
-	"github.com/betas-in/logger"
 	"github.com/sudhanshuraheja/golem/domain/kv"
 	"github.com/sudhanshuraheja/golem/domain/template"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 )
 
 type Recipes []Recipe

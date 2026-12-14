@@ -4,9 +4,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/betas-in/logger"
 	"github.com/sudhanshuraheja/golem/domain/artifacts"
 	"github.com/sudhanshuraheja/golem/domain/commands"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 	"github.com/sudhanshuraheja/golem/pkg/ssh"
 )
 

@@ -1,17 +1,15 @@
 package execssh
 
 import (
-	"context"
 	"os"
 	"os/signal"
 	"time"
 
-	"github.com/betas-in/logger"
-	"github.com/betas-in/pool"
 	"github.com/sudhanshuraheja/golem/domain/artifacts"
 	"github.com/sudhanshuraheja/golem/domain/commands"
 	"github.com/sudhanshuraheja/golem/domain/servers"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 )
 
 type SSHPool struct {
@@ -25,54 +23,33 @@ func NewSSHPool(log *logger.CLILogger) *SSHPool {
 }
 
 func (s *SSHPool) Start(srvs servers.Servers, cmds *[]commands.Command, artfs []*artifacts.Artifact, procs int) {
-	log := logger.NewLogger(2, true)
-
-	wp := pool.NewPool("ssh", log)
-	wp.AddWorkerGroup(NewSSHWorkerGroup("ssh", s.log, 5*time.Second))
-
-	processed := wp.Start(int64(procs))
-
 	startTime := time.Now()
-	for _, s := range srvs {
-		wp.Queue(SSHJob{Server: s, Commands: cmds, Artifacts: artfs})
-	}
 
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, os.Interrupt)
+	defer signal.Stop(quit)
 
-	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
-	defer cancel()
-
-	count := 0
-
-	loop := true
-	for loop {
-		select {
-		case <-processed:
-			count++
-			if count == len(srvs) {
-				wp.Stop(ctx)
-				loop = false
-				break
-			}
-		case <-quit:
-			wp.Stop(ctx)
-			loop = false
-			break
-		}
-	}
-
-	ticker := time.NewTicker(50 * time.Millisecond)
-	ticks := 0
-	for ; true; <-ticker.C {
-		ticks++
-		if ticks >= 20 {
-			break
-		}
-		if wp.GetWorkerCount() == 0 {
-			break
-		}
-	}
+	runParallel(srvs, procs, func(srv servers.Server) {
+		s.execRecipeOnServer(srv, cmds, artfs)
+	}, quit)
 
 	s.log.Announce("").Msgf("completed %s", localutils.TimeInSecs(startTime))
+}
+
+func (s *SSHPool) execRecipeOnServer(srv servers.Server, cmds *[]commands.Command, artfs []*artifacts.Artifact) {
+	shell := SSH{log: s.log}
+	err := shell.Connect(&srv)
+	if err != nil {
+		s.log.Error(srv.Name).Msgf("%v, please try", err)
+		s.log.Success(srv.Name).Msgf("$ ssh-keyscan -p %d %s >> ~/.ssh/known_hosts", srv.Port, localutils.StringPtrValue(srv.PublicIP, ""))
+		return
+	}
+
+	if artfs != nil {
+		shell.Upload(artfs)
+	}
+	if cmds != nil {
+		shell.Run(*cmds)
+	}
+	shell.Close()
 }

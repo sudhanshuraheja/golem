@@ -3,8 +3,8 @@ package config
 import (
 	"testing"
 
-	"github.com/betas-in/utils"
 	"github.com/sudhanshuraheja/golem/domain/servers"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 func TestServerHCL(t *testing.T) {
@@ -82,4 +82,12 @@ func TestRecipesHCL(t *testing.T) {
 
 	utils.Test().Equals(t, 2, len(*conf.Vars))
 	utils.Test().Equals(t, "golem", (*conf.Vars)["APP"])
+}
+
+func TestProcs(t *testing.T) {
+	conf := Config{}
+	utils.Test().Equals(t, defaultMaxParallelProcesses, conf.Procs())
+	two := 2
+	conf.MaxParallelProcesses = &two
+	utils.Test().Equals(t, 2, conf.Procs())
 }

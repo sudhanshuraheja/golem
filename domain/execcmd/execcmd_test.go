@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/betas-in/logger"
-	"github.com/betas-in/utils"
 	"github.com/sudhanshuraheja/golem/domain/commands"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 func TestRecipeCmd(t *testing.T) {

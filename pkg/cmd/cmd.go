@@ -6,7 +6,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/betas-in/utils"
+	"github.com/sudhanshuraheja/golem/pkg/utils"
 )
 
 type Cmd struct {

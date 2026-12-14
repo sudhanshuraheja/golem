@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/betas-in/logger"
 	"github.com/sudhanshuraheja/golem/domain/artifacts"
 	"github.com/sudhanshuraheja/golem/domain/commands"
 	"github.com/sudhanshuraheja/golem/domain/servers"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 	"github.com/sudhanshuraheja/golem/pkg/ssh"
 )
 
@@ -104,7 +104,7 @@ func (ss *SSH) Upload(artfs []*artifacts.Artifact) {
 		if err != nil {
 			ss.log.Error(ss.name).Msgf(
 				"failed to upload local:<%s> to remote:<%s>: %v",
-				artf.Source,
+				*artf.Source,
 				artf.Destination,
 				err,
 			)

@@ -5,9 +5,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/betas-in/logger"
 	"github.com/sudhanshuraheja/golem/domain/template"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 )
 
 type Artifact struct {

@@ -6,11 +6,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/betas-in/logger"
 	"github.com/sudhanshuraheja/golem/domain/artifacts"
 	"github.com/sudhanshuraheja/golem/domain/commands"
 	"github.com/sudhanshuraheja/golem/pkg/cmd"
 	"github.com/sudhanshuraheja/golem/pkg/localutils"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 )
 
 type ExecCmd struct {
@@ -101,7 +101,7 @@ func (c *ExecCmd) Upload(artfs []*artifacts.Artifact) {
 		}
 		err = os.Rename(*artf.Source, artf.Destination)
 		if err != nil {
-			c.log.Error(name).Msgf("error in moving from <%s> to <%s>: %v", artf.Source, artf.Destination, err)
+			c.log.Error(name).Msgf("error in moving from <%s> to <%s>: %v", *artf.Source, artf.Destination, err)
 			continue
 		}
 		c.log.Success(name).Msgf(

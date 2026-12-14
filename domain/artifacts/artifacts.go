@@ -1,8 +1,8 @@
 package artifacts
 
 import (
-	"github.com/betas-in/logger"
 	"github.com/sudhanshuraheja/golem/domain/template"
+	"github.com/sudhanshuraheja/golem/pkg/logger"
 )
 
 type Artifacts []*Artifact
